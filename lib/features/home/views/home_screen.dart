@@ -58,7 +58,6 @@ class HomeScreen extends ConsumerWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                      HomeHeader(),
-
                      SizedBox(height: 25),
 
                     FeaturedMovieBanner(

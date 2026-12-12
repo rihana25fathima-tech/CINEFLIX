@@ -21,13 +21,13 @@ class HomeHeader extends StatelessWidget {
           children: [
             IconButton(
               onPressed: () {},
-              icon: const Icon(
+              icon: Icon(
                 Icons.search,
                 color: Colors.white,
                 size: 28,
               ),
             ),
-            const CircleAvatar(
+             CircleAvatar(
               radius: 17,
               backgroundColor: Colors.red,
               child: Icon(

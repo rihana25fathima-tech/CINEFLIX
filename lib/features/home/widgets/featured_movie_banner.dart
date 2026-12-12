@@ -28,7 +28,7 @@ class FeaturedMovieBanner extends StatelessWidget {
                 fit: BoxFit.cover,
               )
             : null,
-        color: const Color(0xFF252525),
+        color:  Color(0xFF252525),
       ),
       child: Container(
         padding: const EdgeInsets.all(20),
@@ -57,18 +57,18 @@ class FeaturedMovieBanner extends StatelessWidget {
                 letterSpacing: 2,
               ),
             ),
-            const SizedBox(height: 10),
+             SizedBox(height: 8),
             Text(
               movie.title,
               maxLines: 2,
               overflow: TextOverflow.ellipsis,
-              style: const TextStyle(
+              style:  TextStyle(
                 color: Colors.white,
                 fontSize: 27,
                 fontWeight: FontWeight.bold,
               ),
             ),
-            const SizedBox(height: 8),
+            const SizedBox(height: 5),
             Text(
               movie.overview,
               maxLines: 3,
@@ -83,8 +83,8 @@ class FeaturedMovieBanner extends StatelessWidget {
               children: [
                 ElevatedButton.icon(
                   onPressed: () {},
-                  icon: const Icon(Icons.play_arrow),
-                  label: const Text('Play'),
+                  icon:  Icon(Icons.play_arrow),
+                  label:  Text('Play'),
                   style: ElevatedButton.styleFrom(
                     backgroundColor: Colors.white,
                     foregroundColor: Colors.black,
