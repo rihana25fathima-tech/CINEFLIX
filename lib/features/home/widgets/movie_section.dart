@@ -6,34 +6,50 @@ class MovieSection extends StatelessWidget {
   final String title;
   final List<MovieModel> movies;
 
+
   const MovieSection({
     super.key,
     required this.title,
     required this.movies,
+
   });
 
   @override
   Widget build(BuildContext context) {
+    if (movies.isEmpty) {
+      return const SizedBox();
+    }
+
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(
-          title,
-          style: const TextStyle(
-            color: Colors.white,
-            fontSize: 21,
-            fontWeight: FontWeight.bold,
+        Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 20),
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Text(
+                title,
+                style: const TextStyle(
+                  color: Colors.white,
+                  fontSize: 20,
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
+
+            ],
           ),
         ),
-        const SizedBox(height: 15),
+
+        const SizedBox(height: 12),
+
         SizedBox(
-          height: 255,
+          height: 250,
           child: ListView.separated(
+            padding: const EdgeInsets.symmetric(horizontal: 20),
             scrollDirection: Axis.horizontal,
             itemCount: movies.length,
-            separatorBuilder: (context, index) {
-              return const SizedBox(width: 14);
-            },
+            separatorBuilder: (_, _) => const SizedBox(width: 14),
             itemBuilder: (context, index) {
               return MovieCard(
                 movie: movies[index],

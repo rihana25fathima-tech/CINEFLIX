@@ -1,82 +1,102 @@
+import 'package:cineflix/features/home/viewmodels/movie_provider.dart';
+import 'package:cineflix/features/home/widgets/category_list.dart';
+import 'package:cineflix/features/home/widgets/featured_movie_banner.dart';
+import 'package:cineflix/features/home/widgets/home_headers.dart';
+import 'package:cineflix/features/home/widgets/movie_section.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-
-import '../viewmodels/home_viewmodel.dart';
-import '../widgets/home_header.dart';
-import '../widgets/featured_movie_banner.dart';
-import '../widgets/movie_section.dart';
 
 class HomeScreen extends ConsumerWidget {
   const HomeScreen({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final movies = ref.watch(homeViewModelProvider);
+    final trending = ref.watch(trendingMovieProvider);
+    final popular = ref.watch(popularMovieProvider);
+    final topRated = ref.watch(topRatedMovieProvider);
+    final upcoming = ref.watch(upcomingMovieProvider);
 
     return Scaffold(
-      backgroundColor: Colors.black,
-
+      backgroundColor: const Color(0xFF080808),
       body: SafeArea(
-        child: movies.when(
-          loading: () {
-            return  Center(
-              child: CircularProgressIndicator(
-                color: Colors.red,
-              ),
-            );
-          },
-
-          error: (error, stackTrace) {
-            return Center(
-              child: Padding(
-                padding:  EdgeInsets.all(20),
-                child: Text(
-                  error.toString(),
-                  style:  TextStyle(
-                    color: Colors.white,
-                  ),
-                  textAlign: TextAlign.center,
+        child: SingleChildScrollView(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+             SizedBox(height: 15),
+              HomeHeader(),
+               SizedBox(height: 15),
+              CategoryList(),
+               SizedBox(height: 22),
+              // Trending Movies
+              trending.when(
+                loading: () =>  Center(
+                  child: CircularProgressIndicator(),
                 ),
-              ),
-            );
-          },
-
-          data: (movieList) {
-            if (movieList.isEmpty) {
-              return  Center(
-                child: Text(
-                  'No movies found',
-                  style: TextStyle(color: Colors.white),
-                ),
-              );
-            }
-
-            return SingleChildScrollView(
-              child: Padding(
-                padding:  EdgeInsets.all(16),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
+                error: (error, stackTrace) => Text(error.toString()),
+                data: (data) {
+                  
+                if(data.isEmpty){
+                  return SizedBox();
+                }
+                return Column(
                   children: [
-                     HomeHeader(),
-                     SizedBox(height: 25),
+                    FeaturedMovieBanner(movies: data),
+                    SizedBox(height: 10,),
+                 MovieSection(
+                  title: 'Trending Movies',
+                  movies: data,
+                ),
+                  ]);
+            
+                }
+              ),
 
-                    FeaturedMovieBanner(
-                      movie: movieList.first,
-                    ),
+              SizedBox(height: 30),
 
-                     SizedBox(height: 30),
-
-                    MovieSection(
-                      title: 'Popular Movies',
-                      movies: movieList,
-                    ),
-
-                     SizedBox(height: 25),
-                  ],
+              // Popular Movies
+              popular.when(
+                loading: () => const Center(
+                  child: CircularProgressIndicator(),
+                ),
+                error: (error, stackTrace) => Text(error.toString()),
+                data: (data) => MovieSection(
+                  title: 'Popular Movies',
+                  movies: data,
                 ),
               ),
-            );
-          },
+
+              const SizedBox(height: 30),
+
+              // Top Rated Movies
+              topRated.when(
+                loading: () => const Center(
+                  child: CircularProgressIndicator(),
+                ),
+                error: (error, stackTrace) => Text(error.toString()),
+                data: (data) => MovieSection(
+                  title: 'Top Rated',
+                  movies: data,
+                ),
+              ),
+
+              const SizedBox(height: 30),
+
+              // Upcoming Movies
+              upcoming.when(
+                loading: () => const Center(
+                  child: CircularProgressIndicator(),
+                ),
+                error: (error, stackTrace) => Text(error.toString()),
+                data: (data) => MovieSection(
+                  title: 'Upcoming Movies',
+                  movies: data,
+                ),
+              ),
+
+            SizedBox(height: 25),
+            ],
+          ),
         ),
       ),
     );
