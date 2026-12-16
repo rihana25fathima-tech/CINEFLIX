@@ -19,7 +19,7 @@ class _BottomNavigationScreenState
   final List<Widget> screens = const [
     HomeScreen(),
     // SearchScreen(),
-    DownloadScreen(),
+    // DownloadScreen(),
   ];
 
   @override
