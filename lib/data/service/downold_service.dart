@@ -31,7 +31,7 @@ class DownoldService {
   //get
   Future<List<MovieModel>> getMovie ()async{
   final prefs = await SharedPreferences.getInstance();
-  final saveMovies = prefs.getStringList("downold_movie")??[];
+  final saveMovies = prefs.getStringList("downold_movies")??[];
   return saveMovies.map((e) {
     final data = jsonDecode(e);
     return MovieModel.fromJson(data);

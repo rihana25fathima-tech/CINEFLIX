@@ -11,6 +11,12 @@ final downoldServiceProvider = Provider<DownoldService>((ref) {
   Future<List<MovieModel>>build()async{
 return await ref.read(downoldServiceProvider).getMovie();
   }
+  Future<void>loadDownolds()async{
+state = AsyncLoading();
+state = await AsyncValue.guard(() {
+  return ref.read(downoldServiceProvider).getMovie();
+},);
+  }
  }
  final downoldProvider = AsyncNotifierProvider<DownoldViewModel,List<MovieModel>>(
   DownoldViewModel.new,

@@ -2,26 +2,22 @@ import 'package:cineflix/data/service/downold_service.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:cineflix/data/model/movie_model.dart';
 
-
 final downloadServiceProvider = Provider<DownoldService>((ref) {
   return DownoldService();
 });
 
-final movieDetailsProvider =
-    AsyncNotifierProvider<MovieDetailsViewModel, void>(
+final movieDetailsProvider = AsyncNotifierProvider<MovieDetailsViewModel, void>(
   MovieDetailsViewModel.new,
 );
 
 class MovieDetailsViewModel extends AsyncNotifier<void> {
-
   @override
-  Future<void> build() async {
+  Future<void> build() async {}
 
-  }
 
   Future<bool> saveMovie(MovieModel movie) async {
     state = const AsyncLoading();
-  try {
+    try {
       await ref.read(downloadServiceProvider).saveMovie(movie);
 
       state = const AsyncData(null);
@@ -31,6 +27,4 @@ class MovieDetailsViewModel extends AsyncNotifier<void> {
       return false;
     }
   }
-
-  
 }
