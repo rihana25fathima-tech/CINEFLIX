@@ -1,0 +1,17 @@
+import 'package:cineflix/data/model/movie_model.dart';
+import 'package:cineflix/data/service/downold_service.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+final downoldServiceProvider = Provider<DownoldService>((ref) {
+  return DownoldService();
+},);
+ 
+ class  DownoldViewModel extends AsyncNotifier<List<MovieModel>>{
+  @override
+  Future<List<MovieModel>>build()async{
+return await ref.read(downoldServiceProvider).getMovie();
+  }
+ }
+ final downoldProvider = AsyncNotifierProvider<DownoldViewModel,List<MovieModel>>(
+  DownoldViewModel.new,
+ );

@@ -1,3 +1,4 @@
+
 import 'package:cineflix/features/downold/views/downold_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:cineflix/features/home/views/home_screen.dart';
@@ -19,7 +20,7 @@ class _BottomNavigationScreenState
   final List<Widget> screens = const [
     HomeScreen(),
     // SearchScreen(),
-    // DownloadScreen(),
+    DownloadScreen(),
   ];
 
   @override
