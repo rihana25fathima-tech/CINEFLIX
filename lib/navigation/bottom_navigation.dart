@@ -1,6 +1,7 @@
 import 'package:cineflix/features/downold/views/downold_screen.dart';
 import 'package:cineflix/features/downold/viewmodels/downold_provider.dart';
 import 'package:cineflix/features/home/views/home_screen.dart';
+import 'package:cineflix/features/search/views/search_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -16,7 +17,10 @@ class _BottomNavigationScreenState
     extends ConsumerState<BottomNavigationScreen> {
   int selectedIndex = 0;
 
-  final List<Widget> screens = const [HomeScreen(), DownloadScreen()];
+  final List<Widget> screens = const [
+    HomeScreen(),
+    SearchScreen(),
+     DownloadScreen()];
 
   @override
   Widget build(BuildContext context) {
@@ -49,6 +53,11 @@ class _BottomNavigationScreenState
             icon: Icon(Icons.home_outlined),
             activeIcon: Icon(Icons.home),
             label: 'Home',
+          ),
+          BottomNavigationBarItem(
+            icon: Icon(Icons.search_off_outlined),
+            activeIcon: Icon(Icons.search),
+            label: 'Search',
           ),
           BottomNavigationBarItem(
             icon: Icon(Icons.download_outlined),

@@ -43,4 +43,8 @@ class MovieService {
   Future<List<MovieModel>> getUpcomingMovies() {
     return fetchMovies('/movie/upcoming');
   }
+  //search movie
+  Future<List<MovieModel>>searchmovie(String query){
+    return fetchMovies("/search/movie?query=$query");
+  }
 }
