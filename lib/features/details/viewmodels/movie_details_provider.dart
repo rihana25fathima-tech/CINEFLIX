@@ -1,33 +1,36 @@
-// import 'package:cineflix/data/model/movie_model.dart';
-// import 'package:cineflix/data/service/download_service.dart';
-// import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:cineflix/data/service/downold_service.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:cineflix/data/model/movie_model.dart';
 
-// final downloadServiceProvider = Provider(
-//   (ref) => DownloadService(),
-// );
 
-// final movieDetailsProvider =
-//     AsyncNotifierProvider<MovieDetailsViewModel, void>(
-//   MovieDetailsViewModel.new,
-// );
+final downloadServiceProvider = Provider<DownoldService>((ref) {
+  return DownoldService();
+});
 
-// class MovieDetailsViewModel extends AsyncNotifier<void> {
-//   // late DownloadService downloadService;
+final movieDetailsProvider =
+    AsyncNotifierProvider<MovieDetailsViewModel, void>(
+  MovieDetailsViewModel.new,
+);
 
-//   @override
-//   Future<void> build() async {
-//     // downloadService = ref.watch(downloadServiceProvider);
-//   }
+class MovieDetailsViewModel extends AsyncNotifier<void> {
 
-//   Future<bool> saveMovie(MovieModel movie) async {
-//     state = const AsyncLoading();
+  @override
+  Future<void> build() async {
 
-//     final result = await AsyncValue.guard(
-//       // () => downloadService.saveMovie(movie),
-//     );
+  }
 
-//     state = result;
+  Future<bool> saveMovie(MovieModel movie) async {
+    state = const AsyncLoading();
+  try {
+      await ref.read(downloadServiceProvider).saveMovie(movie);
 
-//     return !result.hasError;
-//   }
-// }
+      state = const AsyncData(null);
+      return true;
+    } catch (e, st) {
+      state = AsyncError(e, st);
+      return false;
+    }
+  }
+
+  
+}

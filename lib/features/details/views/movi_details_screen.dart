@@ -13,10 +13,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 class MovieDetailsScreen extends ConsumerWidget {
   final MovieModel movie;
 
-  const MovieDetailsScreen({
-    super.key,
-    required this.movie,
-  });
+  const MovieDetailsScreen({super.key, required this.movie});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -56,15 +53,11 @@ class MovieDetailsScreen extends ConsumerWidget {
                     },
                   ),
 
-                  const SizedBox(height: 25),
-
+                  SizedBox(height: 25),
                   MovieOverview(overview: movie.overview),
-
-                  const SizedBox(height: 25),
-
+                  SizedBox(height: 25),
                   MovieInformation(movie: movie),
-
-                  const SizedBox(height: 30),
+                  SizedBox(height: 30),
                 ],
               ),
             ),
