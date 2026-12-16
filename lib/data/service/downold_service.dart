@@ -37,6 +37,17 @@ class DownoldService {
     return MovieModel.fromJson(data);
   },).toList();
   }
+  //delete
+  Future<void> deleteMovie(int id) async {
+  final prefs = await SharedPreferences.getInstance();
 
+  final saveMovies = prefs.getStringList('downold_movies') ?? [];
 
+  saveMovies.removeWhere((element) {
+    final data = jsonDecode(element);
+    return data['id'] == id;
+  });
+
+  await prefs.setStringList('downold_movies', saveMovies);
+}
 }

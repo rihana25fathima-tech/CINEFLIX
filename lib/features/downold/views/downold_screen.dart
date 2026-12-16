@@ -1,4 +1,3 @@
-
 import 'package:cineflix/features/downold/viewmodels/downold_provider.dart';
 import 'package:cineflix/features/downold/widgets/downold_movie_card.dart';
 import 'package:cineflix/features/downold/widgets/empty_downold.dart';
@@ -22,9 +21,7 @@ class DownloadScreen extends ConsumerWidget {
         ),
       ),
       body: downloads.when(
-        loading: () => const Center(
-          child: CircularProgressIndicator(),
-        ),
+        loading: () => const Center(child: CircularProgressIndicator()),
         error: (error, stack) => Center(
           child: Text(
             'Something went wrong',
@@ -35,20 +32,17 @@ class DownloadScreen extends ConsumerWidget {
           if (movies.isEmpty) {
             return const EmptyDownloads();
           }
-
-          return GridView.builder(
+          return ListView.builder(
             padding: EdgeInsets.all(15),
             itemCount: movies.length,
-            gridDelegate:
-                 SliverGridDelegateWithFixedCrossAxisCount(
-              crossAxisCount: 2,
-              crossAxisSpacing: 12,
-              mainAxisSpacing: 15,
-              childAspectRatio: 0.65,
-            ),
             itemBuilder: (context, index) {
               return DownloadMovieCard(
                 movie: movies[index],
+                onDelete: () {
+                  ref
+                      .read(downoldProvider.notifier)
+                      .deleteMovie(movies[index].id);
+                },
               );
             },
           );

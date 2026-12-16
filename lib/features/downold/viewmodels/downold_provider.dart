@@ -17,6 +17,13 @@ state = await AsyncValue.guard(() {
   return ref.read(downoldServiceProvider).getMovie();
 },);
   }
+  Future<void> deleteMovie(int id) async {
+  state = await AsyncValue.guard(() async {
+    await ref.read(downoldServiceProvider).deleteMovie(id);
+
+    return await ref.read(downoldServiceProvider).getMovie();
+  });
+}
  }
  final downoldProvider = AsyncNotifierProvider<DownoldViewModel,List<MovieModel>>(
   DownoldViewModel.new,
