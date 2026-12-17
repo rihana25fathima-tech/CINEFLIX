@@ -1,22 +1,30 @@
+
 import 'package:cineflix/core/theme/app_color.dart';
 import 'package:flutter/material.dart';
 
 class HomeHeader extends StatelessWidget {
-  const HomeHeader({super.key});
+  final VoidCallback onSearchTap;
+
+  const HomeHeader({
+    super.key,
+    required this.onSearchTap,
+  });
 
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 15),
+      padding: const EdgeInsets.symmetric(horizontal: 16),
+
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
-          // CineFlix Logo
+
+          // Cineflix Logo
           const Text(
             'CINEFLIX',
             style: TextStyle(
               color: AppColors.primaryColor,
-              fontSize: 27,
+              fontSize: 25,
               fontWeight: FontWeight.w900,
               letterSpacing: 2,
             ),
@@ -25,24 +33,33 @@ class HomeHeader extends StatelessWidget {
           // Header Actions
           Row(
             children: [
+
+              // Search Button
               IconButton(
-                onPressed: () {},
-                icon: const Icon(
+                onPressed: onSearchTap,
+                icon:  Icon(
                   Icons.search,
-                  color: AppColors.whiteColor,
-                  size: 27,
+                  color: Colors.white,
+                  size: 26,
                 ),
               ),
 
-            SizedBox(width: 5,),
+              const SizedBox(width: 8),
 
               // Profile
-              const CircleAvatar(
-                radius: 17,
-                backgroundColor: AppColors.primaryColor,
-                child: Icon(
+              Container(
+                height: 32,
+                width: 32,
+
+                decoration: BoxDecoration(
+                  color: AppColors.primaryColor,
+                  borderRadius: BorderRadius.circular(7),
+                ),
+
+                child: const Icon(
                   Icons.person,
-                  color: AppColors.whiteColor,
+                  color: Colors.white,
+                  size: 22,
                 ),
               ),
             ],

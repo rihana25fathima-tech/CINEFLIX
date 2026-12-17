@@ -36,13 +36,16 @@ class DownloadScreen extends ConsumerWidget {
             padding: EdgeInsets.all(15),
             itemCount: movies.length,
             itemBuilder: (context, index) {
-              return DownloadMovieCard(
+              return 
+              Padding(padding: EdgeInsets.only(bottom: 10),child: 
+              DownloadMovieCard(
                 movie: movies[index],
                 onDelete: () {
                   ref
                       .read(downoldProvider.notifier)
                       .deleteMovie(movies[index].id);
                 },
+              ),
               );
             },
           );

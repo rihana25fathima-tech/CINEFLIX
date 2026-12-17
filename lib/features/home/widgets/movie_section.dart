@@ -1,3 +1,4 @@
+
 import 'package:cineflix/data/model/movie_model.dart';
 import 'package:flutter/material.dart';
 import 'movie_card.dart';
@@ -6,12 +7,10 @@ class MovieSection extends StatelessWidget {
   final String title;
   final List<MovieModel> movies;
 
-
   const MovieSection({
     super.key,
     required this.title,
     required this.movies,
-
   });
 
   @override
@@ -23,33 +22,34 @@ class MovieSection extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 20),
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              Text(
-                title,
-                style: const TextStyle(
-                  color: Colors.white,
-                  fontSize: 20,
-                  fontWeight: FontWeight.bold,
-                ),
-              ),
 
-            ],
+        // Section Heading
+        Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 16),
+          child: Text(
+            title,
+            style: const TextStyle(
+              color: Colors.white,
+              fontSize: 19,
+              fontWeight: FontWeight.bold,
+              letterSpacing: 0.3,
+            ),
           ),
         ),
 
-        const SizedBox(height: 12),
+        const SizedBox(height: 14),
 
+        // Horizontal Movie List
         SizedBox(
-          height: 250,
+          height: 220,
           child: ListView.separated(
-            padding: const EdgeInsets.symmetric(horizontal: 20),
+            padding: const EdgeInsets.symmetric(horizontal: 16),
             scrollDirection: Axis.horizontal,
             itemCount: movies.length,
-            separatorBuilder: (_, _) => const SizedBox(width: 14),
+
+            separatorBuilder: (_, _) =>
+                const SizedBox(width: 12),
+
             itemBuilder: (context, index) {
               return MovieCard(
                 movie: movies[index],

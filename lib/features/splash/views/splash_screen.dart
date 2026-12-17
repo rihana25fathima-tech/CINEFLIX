@@ -1,4 +1,5 @@
-import 'package:cineflix/navigation/bottom_navigation.dart';
+
+import 'package:cineflix/features/navigation/views/navigation_screen.dart';
 import 'package:flutter/material.dart';
 
 
