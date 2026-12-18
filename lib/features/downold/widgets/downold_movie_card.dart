@@ -33,8 +33,7 @@ class DownloadMovieCard extends StatelessWidget {
               height: 160,
               child: movie.posterPath != null
                   ? CachedNetworkImage(
-                      imageUrl:
-                          '${ImageConstants.imageUrl}${movie.posterPath}',
+                      imageUrl: '${ImageConstants.imageUrl}${movie.posterPath}',
                       fit: BoxFit.cover,
                     )
                   : const Icon(Icons.movie, color: Colors.white),
@@ -74,10 +73,7 @@ class DownloadMovieCard extends StatelessWidget {
 
           IconButton(
             onPressed: onDelete,
-            icon: const Icon(
-              Icons.delete_outline,
-              color: Colors.red,
-            ),
+            icon: const Icon(Icons.delete_outline, color: Colors.red),
           ),
         ],
       ),

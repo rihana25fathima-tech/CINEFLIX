@@ -1,6 +1,7 @@
-import 'package:cached_network_image/cached_network_image.dart';
-import 'package:cineflix/core/constants/api_constants.dart';
 import 'package:cineflix/features/search/viewmodels/search_viewmodel.dart';
+import 'package:cineflix/features/search/widget/search_movie.dart';
+import 'package:cineflix/features/search/widget/search_textfield.dart';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -30,36 +31,20 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
 
     return Scaffold(
       backgroundColor: const Color(0xFF080808),
+
       appBar: AppBar(
         backgroundColor: const Color(0xFF080808),
-        title: const Text(
-          'Search',
-          style: TextStyle(color: Colors.white),
-        ),
+        title: const Text('Search', style: TextStyle(color: Colors.white)),
       ),
+
       body: Padding(
         padding: const EdgeInsets.all(16),
+
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            TextField(
+            SearchTextField(
               controller: searchController,
-              style: const TextStyle(color: Colors.white),
-              decoration: InputDecoration(
-                hintText: 'Search movies...',
-                hintStyle: const TextStyle(color: Colors.grey),
-                prefixIcon: const Icon(
-                  Icons.search,
-                  color: Colors.grey,
-                ),
-              
-                filled: true,
-                fillColor: const Color(0xFF1C1C1C),
-                border: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(12),
-                  borderSide: BorderSide.none,
-                ),
-              ),
               onSubmitted: (value) {
                 setState(() {
                   searchQuery = value.trim();
@@ -78,15 +63,16 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
                       ),
                     )
                   : searchResult.when(
-                      loading: () => const Center(
-                        child: CircularProgressIndicator(),
-                      ),
-                      error: (error, stack) => Center(
+                      loading: () =>
+                          const Center(child: CircularProgressIndicator()),
+
+                      error: (error, stack) => const Center(
                         child: Text(
                           'Something went wrong',
-                          style: const TextStyle(color: Colors.white),
+                          style: TextStyle(color: Colors.white),
                         ),
                       ),
+
                       data: (movies) {
                         if (movies.isEmpty) {
                           return const Center(
@@ -99,62 +85,23 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
 
                         return GridView.builder(
                           itemCount: movies.length,
+
                           gridDelegate:
                               const SliverGridDelegateWithFixedCrossAxisCount(
-                            crossAxisCount: 2,
-                            crossAxisSpacing: 12,
-                            mainAxisSpacing: 15,
-                            childAspectRatio: 0.65,
-                          ),
+                                crossAxisCount: 2,
+                                crossAxisSpacing: 12,
+                                mainAxisSpacing: 15,
+                                childAspectRatio: 0.65,
+                              ),
+
                           itemBuilder: (context, index) {
                             final movie = movies[index];
 
-                            return GestureDetector(
+                            return SearchMovieCard(
+                              movie: movie,
                               onTap: () {
-                                // Movie details navigation add cheyyam later.
+                                // Movie details navigation later.
                               },
-                              child: Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  Expanded(
-                                    child: ClipRRect(
-                                      borderRadius: BorderRadius.circular(10),
-                                      child: movie.posterPath != null
-                                          ? CachedNetworkImage(
-                                              imageUrl:
-                                                  '${ApiConstants.imageUrl}${movie.posterPath}',
-                                              width: double.infinity,
-                                              fit: BoxFit.cover,
-                                            )
-                                          : Container(
-                                              color: Colors.grey.shade900,
-                                              child: const Center(
-                                                child: Icon(
-                                                  Icons.movie,
-                                                  color: Colors.white,
-                                                ),
-                                              ),
-                                            ),
-                                    ),
-                                  ),
-                                  const SizedBox(height: 8),
-                                  Text(
-                                    movie.title,
-                                    maxLines: 1,
-                                    overflow: TextOverflow.ellipsis,
-                                    style: const TextStyle(
-                                      color: Colors.white,
-                                      fontWeight: FontWeight.bold,
-                                    ),
-                                  ),
-                                  Text(
-                                    '⭐ ${movie.voteAverage.toStringAsFixed(1)}',
-                                    style: const TextStyle(
-                                      color: Colors.grey,
-                                    ),
-                                  ),
-                                ],
-                              ),
                             );
                           },
                         );
