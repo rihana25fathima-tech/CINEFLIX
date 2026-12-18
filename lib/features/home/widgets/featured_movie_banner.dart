@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:cached_network_image/cached_network_image.dart';
+import 'package:cineflix/core/constants/image_constants.dart';
 import 'package:cineflix/data/model/movie_model.dart';
 import 'package:cineflix/features/details/views/movi_details_screen.dart';
 import 'package:flutter/material.dart';
@@ -90,10 +91,9 @@ class _FeaturedMovieBannerState extends State<FeaturedMovieBanner> {
           final imagePath =
               movie.backdropPath ?? movie.posterPath;
 
-          final imageUrl = imagePath != null
-              ? 'https://image.tmdb.org/t/p/w1280$imagePath'
-              : null;
-
+         final imageUrl = imagePath != null
+    ? '${ImageConstants.backdropUrl}$imagePath'
+    : null;
           return Stack(
             fit: StackFit.expand,
 

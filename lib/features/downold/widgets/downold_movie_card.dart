@@ -1,5 +1,5 @@
 import 'package:cached_network_image/cached_network_image.dart';
-import 'package:cineflix/core/constants/api_constants.dart';
+import 'package:cineflix/core/constants/image_constants.dart';
 import 'package:cineflix/data/model/movie_model.dart';
 import 'package:flutter/material.dart';
 
@@ -34,7 +34,7 @@ class DownloadMovieCard extends StatelessWidget {
               child: movie.posterPath != null
                   ? CachedNetworkImage(
                       imageUrl:
-                          '${ApiConstants.imageUrl}${movie.posterPath}',
+                          '${ImageConstants.imageUrl}${movie.posterPath}',
                       fit: BoxFit.cover,
                     )
                   : const Icon(Icons.movie, color: Colors.white),
