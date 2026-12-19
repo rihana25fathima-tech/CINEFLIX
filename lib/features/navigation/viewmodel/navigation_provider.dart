@@ -11,7 +11,6 @@ class BottomNavigationNotifier extends Notifier<int> {
   }
 }
 
-final bottomNavigationProvider =
-    NotifierProvider<BottomNavigationNotifier, int>(
-  BottomNavigationNotifier.new,
-);
+final bottomNavigationProvider =  NotifierProvider<BottomNavigationNotifier, int>(
+      BottomNavigationNotifier.new,
+    );

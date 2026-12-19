@@ -56,7 +56,7 @@ class SearchMovieCard extends StatelessWidget {
 
           Text(
             '⭐ ${movie.voteAverage.toStringAsFixed(1)}',
-            style: const TextStyle(
+            style:  TextStyle(
               color: Colors.grey,
             ),
           ),

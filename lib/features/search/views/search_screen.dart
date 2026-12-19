@@ -1,3 +1,4 @@
+import 'package:cineflix/core/theme/app_color.dart';
 import 'package:cineflix/features/details/views/movi_details_screen.dart';
 import 'package:cineflix/features/search/viewmodels/search_viewmodel.dart';
 import 'package:cineflix/features/search/widget/search_movie.dart';
@@ -31,15 +32,14 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
         : ref.watch(searchProvider(searchQuery));
 
     return Scaffold(
-      backgroundColor: const Color(0xFF080808),
-
+      backgroundColor: AppColors.backgroundColor,
       appBar: AppBar(
         backgroundColor: const Color(0xFF080808),
-        title: const Text('Search', style: TextStyle(color: Colors.white)),
+        title: Text('Search', style: TextStyle(color: Colors.white)),
       ),
 
       body: Padding(
-        padding: const EdgeInsets.all(16),
+        padding: EdgeInsets.all(16),
 
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -53,21 +53,20 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
               },
             ),
 
-            const SizedBox(height: 20),
+            SizedBox(height: 20),
 
             Expanded(
               child: searchResult == null
-                  ? const Center(
+                  ? Center(
                       child: Text(
                         'Search for your favourite movies',
                         style: TextStyle(color: Colors.grey),
                       ),
                     )
                   : searchResult.when(
-                      loading: () =>
-                          const Center(child: CircularProgressIndicator()),
+                      loading: () => Center(child: CircularProgressIndicator()),
 
-                      error: (error, stack) => const Center(
+                      error: (error, stack) => Center(
                         child: Text(
                           'Something went wrong',
                           style: TextStyle(color: Colors.white),
@@ -88,7 +87,7 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
                           itemCount: movies.length,
 
                           gridDelegate:
-                              const SliverGridDelegateWithFixedCrossAxisCount(
+                              SliverGridDelegateWithFixedCrossAxisCount(
                                 crossAxisCount: 2,
                                 crossAxisSpacing: 12,
                                 mainAxisSpacing: 15,
@@ -97,11 +96,16 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
 
                           itemBuilder: (context, index) {
                             final movie = movies[index];
-
                             return SearchMovieCard(
                               movie: movie,
                               onTap: () {
-                              Navigator.push(context, MaterialPageRoute(builder: (context) => MovieDetailsScreen(movie: movie),));
+                                Navigator.push(
+                                  context,
+                                  MaterialPageRoute(
+                                    builder: (context) =>
+                                        MovieDetailsScreen(movie: movie),
+                                  ),
+                                );
                               },
                             );
                           },

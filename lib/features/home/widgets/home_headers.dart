@@ -20,7 +20,7 @@ class HomeHeader extends StatelessWidget {
         children: [
 
           // Cineflix Logo
-          const Text(
+           Text(
             'CINEFLIX',
             style: TextStyle(
               color: AppColors.primaryColor,
@@ -29,12 +29,8 @@ class HomeHeader extends StatelessWidget {
               letterSpacing: 2,
             ),
           ),
-
-          // Header Actions
           Row(
             children: [
-
-              // Search Button
               IconButton(
                 onPressed: onSearchTap,
                 icon:  Icon(
@@ -43,20 +39,17 @@ class HomeHeader extends StatelessWidget {
                   size: 26,
                 ),
               ),
+             SizedBox(width: 8),
 
-              const SizedBox(width: 8),
-
-              // Profile
+        
               Container(
                 height: 32,
                 width: 32,
-
                 decoration: BoxDecoration(
                   color: AppColors.primaryColor,
                   borderRadius: BorderRadius.circular(7),
                 ),
-
-                child: const Icon(
+                child: Icon(
                   Icons.person,
                   color: Colors.white,
                   size: 22,

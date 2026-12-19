@@ -21,13 +21,12 @@ class BottomNavigationScreen extends ConsumerWidget {
           ref.read(bottomNavigationProvider.notifier).changeIndex(1);
         },
       ),
-      const SearchScreen(),
-      const DownloadScreen(),
+       SearchScreen(),
+     DownloadScreen(),
     ];
 
     return Scaffold(
       backgroundColor: const Color(0xFF080808),
-
       body: IndexedStack(
         index: selectedIndex,
         children: screens,

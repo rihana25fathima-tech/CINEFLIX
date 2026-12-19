@@ -25,7 +25,7 @@ class MyApp extends StatelessWidget {
       debugShowCheckedModeBanner: false,
       title: 'CineFlix',
       theme: AppTheme.darkTheme,
-      home: const SplashScreen(),
+      home:  SplashScreen(),
     );
   }
 }

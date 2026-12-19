@@ -1,4 +1,3 @@
-
 import 'package:cineflix/data/model/movie_model.dart';
 import 'package:flutter/material.dart';
 import 'movie_card.dart';
@@ -22,7 +21,6 @@ class MovieSection extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-
         // Section Heading
         Padding(
           padding: const EdgeInsets.symmetric(horizontal: 16),

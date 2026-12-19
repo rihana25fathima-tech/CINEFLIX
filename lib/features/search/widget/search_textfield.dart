@@ -17,8 +17,8 @@ class SearchTextField extends StatelessWidget {
       style: const TextStyle(color: Colors.white),
       decoration: InputDecoration(
         hintText: 'Search movies...',
-        hintStyle: const TextStyle(color: Colors.grey),
-        prefixIcon: const Icon(
+        hintStyle:  TextStyle(color: Colors.grey),
+        prefixIcon:  Icon(
           Icons.search,
           color: Colors.grey,
         ),
