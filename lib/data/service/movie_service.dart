@@ -3,12 +3,9 @@ import 'package:cineflix/data/model/movie_model.dart';
 import 'package:dio/dio.dart';
 
 class MovieService {
-
-  // Common method to fetch movies
   Future<List<MovieModel>> fetchMovies(String endpoint) async {
     try {
       final response = await DioClient.dio.get(endpoint);
-
       final List movies = response.data['results'];
 
       return movies.map((e) {

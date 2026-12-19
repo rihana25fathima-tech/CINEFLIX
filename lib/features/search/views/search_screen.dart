@@ -1,3 +1,4 @@
+import 'package:cineflix/features/details/views/movi_details_screen.dart';
 import 'package:cineflix/features/search/viewmodels/search_viewmodel.dart';
 import 'package:cineflix/features/search/widget/search_movie.dart';
 import 'package:cineflix/features/search/widget/search_textfield.dart';
@@ -100,7 +101,7 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
                             return SearchMovieCard(
                               movie: movie,
                               onTap: () {
-                                // Movie details navigation later.
+                              Navigator.push(context, MaterialPageRoute(builder: (context) => MovieDetailsScreen(movie: movie),));
                               },
                             );
                           },

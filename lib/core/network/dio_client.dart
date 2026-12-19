@@ -17,26 +17,23 @@ class DioClient {
         )
         ..interceptors.add(
           InterceptorsWrapper(
+
             onRequest: (options, handler) {
               options.headers["Authorization"] =
                   "Bearer ${ApiConstants.accessToken}";
-
               print('REQUEST URL : ${options.uri}');
               print('REQUEST METHOD : ${options.method}');
-
               handler.next(options);
             },
 
             onResponse: (response, handler) {
               print('STATUS CODE : ${response.statusCode}');
               print('RESPONSE : ${response.data}');
-
               handler.next(response);
             },
 
             onError: (error, handler) {
               print('ERROR : ${error.message}');
-
               handler.next(error);
             },
           ),

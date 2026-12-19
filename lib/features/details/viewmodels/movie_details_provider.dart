@@ -7,14 +7,10 @@ final downloadServiceProvider = Provider<DownoldService>((ref) {
   return DownoldService();
 });
 
-final movieDetailsProvider = AsyncNotifierProvider<MovieDetailsViewModel, void>(
-  MovieDetailsViewModel.new,
-);
 
 class MovieDetailsViewModel extends AsyncNotifier<void> {
   @override
   Future<void> build() async {}
-
 
   Future<bool> saveMovie(MovieModel movie) async {
     state = const AsyncLoading();
@@ -29,3 +25,7 @@ class MovieDetailsViewModel extends AsyncNotifier<void> {
     }
   }
 }
+
+final movieDetailsProvider = AsyncNotifierProvider<MovieDetailsViewModel, void>(
+  MovieDetailsViewModel.new,
+);
