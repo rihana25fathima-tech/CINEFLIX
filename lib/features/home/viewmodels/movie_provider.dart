@@ -14,7 +14,7 @@ final movieRepositoryProvider = Provider<MovieRepostary>((ref) {
   return MovieRepostary(movieService: service);
 });
 
-// Popular Movies ViewModel
+// Popular Movies 
 class PopularMovieViewModel extends AsyncNotifier<List<MovieModel>> {
   @override
   Future<List<MovieModel>> build() async {

@@ -9,7 +9,7 @@ class BottomNavigationNotifier extends Notifier<int> {
   void changeIndex(int index) {
     state = index;
   }
-}
+} 
 
 final bottomNavigationProvider =  NotifierProvider<BottomNavigationNotifier, int>(
       BottomNavigationNotifier.new,

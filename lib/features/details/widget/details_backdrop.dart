@@ -19,10 +19,10 @@ class DetailsBackdrop extends StatelessWidget {
     return SliverAppBar(
       expandedHeight: 350,
       pinned: true,
-      backgroundColor: const Color(0xFF080808),
+      backgroundColor:  Color(0xFF080808),
       leading: IconButton(
         onPressed: () => Navigator.pop(context),
-        icon: const Icon(Icons.arrow_back, color: Colors.white),
+        icon:  Icon(Icons.arrow_back, color: Colors.white),
       ),
       flexibleSpace: FlexibleSpaceBar(
         background: Stack(
@@ -39,7 +39,7 @@ class DetailsBackdrop extends StatelessWidget {
             else
               Container(color: AppColors.cardColor),
 
-            const DecoratedBox(
+             DecoratedBox(
               decoration: BoxDecoration(
                 gradient: LinearGradient(
                   begin: Alignment.topCenter,

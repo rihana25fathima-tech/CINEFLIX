@@ -46,14 +46,14 @@ class MovieCard extends StatelessWidget {
                         fit: BoxFit.cover,
                         placeholder: (context, url) => Container(
                           color: AppColors.cardColor,
-                          child:   Center(
+                          child: Center(
                             child: CircularProgressIndicator(strokeWidth: 2),
                           ),
                         ),
 
                         errorWidget: (context, url, error) => Container(
                           color: AppColors.cardColor,
-                          child: const Icon(
+                          child: Icon(
                             Icons.movie,
                             color: Colors.white54,
                             size: 35,
@@ -63,7 +63,7 @@ class MovieCard extends StatelessWidget {
                     else
                       Container(
                         color: AppColors.cardColor,
-                        child: const Icon(
+                        child: Icon(
                           Icons.movie,
                           color: Colors.white54,
                           size: 35,
@@ -74,9 +74,8 @@ class MovieCard extends StatelessWidget {
                     Positioned(
                       bottom: 7,
                       left: 7,
-
                       child: Container(
-                        padding: const EdgeInsets.symmetric(
+                        padding: EdgeInsets.symmetric(
                           horizontal: 7,
                           vertical: 4,
                         ),
@@ -88,11 +87,7 @@ class MovieCard extends StatelessWidget {
 
                         child: Row(
                           children: [
-                            const Icon(
-                              Icons.star,
-                              color: Colors.amber,
-                              size: 13,
-                            ),
+                            Icon(Icons.star, color: Colors.amber, size: 13),
                             SizedBox(width: 3),
                             Text(
                               movie.voteAverage.toStringAsFixed(1),

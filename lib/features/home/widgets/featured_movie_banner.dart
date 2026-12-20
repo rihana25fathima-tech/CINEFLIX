@@ -1,5 +1,4 @@
 import 'dart:async';
-
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:cineflix/core/constants/image_constants.dart';
 import 'package:cineflix/data/model/movie_model.dart';
@@ -23,18 +22,13 @@ class _FeaturedMovieBannerState extends State<FeaturedMovieBanner> {
   @override
   void initState() {
     super.initState();
-
     pageController = PageController(viewportFraction: 0.98);
-
     timer = Timer.periodic(Duration(seconds: 4), (timer) {
       if (widget.movies.length < 3) return;
-
       currentIndex++;
-
       if (currentIndex >= widget.movies.length) {
         currentIndex = 0;
       }
-
       if (pageController.hasClients) {
         pageController.animateToPage(
           currentIndex,

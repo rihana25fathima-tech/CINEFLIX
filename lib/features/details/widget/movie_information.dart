@@ -1,4 +1,5 @@
 import 'package:cineflix/data/model/movie_model.dart';
+import 'package:cineflix/features/details/widget/info_row.dart';
 import 'package:flutter/material.dart';
 
 class MovieInformation extends StatelessWidget {
@@ -14,7 +15,7 @@ class MovieInformation extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        const Text(
+         Text(
           'Movie Information',
           style: TextStyle(
             color: Colors.white,
@@ -22,36 +23,23 @@ class MovieInformation extends StatelessWidget {
             fontWeight: FontWeight.bold,
           ),
         ),
+         SizedBox(height: 15),
 
-        const SizedBox(height: 15),
+        MovieInfoRow(
+          title: 'Release Date',
+          value: movie.releaseDate,
+        ),
 
-        _infoRow('Release Date', movie.releaseDate),
-        _infoRow('Rating', movie.voteAverage.toStringAsFixed(1)),
-        _infoRow('Movie ID', movie.id.toString()),
+        MovieInfoRow(
+          title: 'Rating',
+          value: movie.voteAverage.toStringAsFixed(1),
+        ),
+
+        MovieInfoRow(
+          title: 'Movie ID',
+          value: movie.id.toString(),
+        ),
       ],
-    );
-  }
-
-  Widget _infoRow(String title, String value) {
-    return Padding(
-      padding: const EdgeInsets.only(bottom: 12),
-      child: Row(
-        children: [
-          SizedBox(
-            width: 110,
-            child: Text(
-              title,
-              style: const TextStyle(color: Colors.white54),
-            ),
-          ),
-          Expanded(
-            child: Text(
-              value.isEmpty ? 'Not available' : value,
-              style: const TextStyle(color: Colors.white),
-            ),
-          ),
-        ],
-      ),
     );
   }
 }

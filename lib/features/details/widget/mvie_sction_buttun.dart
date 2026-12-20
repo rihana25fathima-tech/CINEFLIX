@@ -17,8 +17,8 @@ class MovieActionButtons extends StatelessWidget {
           height: 48,
           child: ElevatedButton.icon(
             onPressed: () {},
-            icon: const Icon(Icons.play_arrow),
-            label: const Text('Play'),
+            icon: Icon(Icons.play_arrow),
+            label: Text('Play'),
             style: ElevatedButton.styleFrom(
               backgroundColor: Colors.white,
               foregroundColor: Colors.black,
@@ -26,18 +26,18 @@ class MovieActionButtons extends StatelessWidget {
           ),
         ),
 
-        const SizedBox(height: 12),
+        SizedBox(height: 12),
 
         SizedBox(
           width: double.infinity,
           height: 48,
           child: OutlinedButton.icon(
             onPressed: onSave,
-            icon: const Icon(Icons.download),
-            label: const Text('Save to Downloads'),
+            icon: Icon(Icons.download),
+            label: Text('Save to Downloads'),
             style: OutlinedButton.styleFrom(
               foregroundColor: Colors.white,
-              side: const BorderSide(color: Colors.white38),
+              side: BorderSide(color: Colors.white38),
             ),
           ),
         ),

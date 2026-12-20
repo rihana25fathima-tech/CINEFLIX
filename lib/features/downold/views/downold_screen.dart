@@ -21,34 +21,33 @@ class DownloadScreen extends ConsumerWidget {
         ),
       ),
       body: downloads.when(
-        loading: () => const Center(child: CircularProgressIndicator()),
+        loading: () => Center(child: CircularProgressIndicator()),
         error: (error, stack) => Center(
           child: Text(
             'Something went wrong',
-            style: const TextStyle(color: Colors.white),
+            style: TextStyle(color: Colors.white),
           ),
         ),
         data: (movies) {
-          if (movies.isEmpty) {
-            return const EmptyDownloads();
-          }
-          return ListView.builder(
-            padding: EdgeInsets.all(15),
-            itemCount: movies.length,
-            itemBuilder: (context, index) {
-              return 
-              Padding(padding: EdgeInsets.only(bottom: 10),child: 
-              DownloadMovieCard(
-                movie: movies[index],
-                onDelete: () {
-                  ref
-                      .read(downoldProvider.notifier)
-                      .deleteMovie(movies[index].id);
-                },
-              ),
-              );
-            },
-          );
+          return movies.isEmpty
+              ? EmptyDownloads()
+              : ListView.builder(
+                  padding: EdgeInsets.all(15),
+                  itemCount: movies.length,
+                  itemBuilder: (context, index) {
+                    return Padding(
+                      padding: EdgeInsets.only(bottom: 10),
+                      child: DownloadMovieCard(
+                        movie: movies[index],
+                        onDelete: () {
+                          ref
+                              .read(downoldProvider.notifier)
+                              .deleteMovie(movies[index].id);
+                        },
+                      ),
+                    );
+                  },
+                );
         },
       ),
     );

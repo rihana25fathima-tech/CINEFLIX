@@ -13,7 +13,7 @@ class MovieOverview extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        const Text(
+         Text(
           'Overview',
           style: TextStyle(
             color: Colors.white,
@@ -22,11 +22,11 @@ class MovieOverview extends StatelessWidget {
           ),
         ),
 
-        const SizedBox(height: 10),
+         SizedBox(height: 10),
 
         Text(
           overview.isNotEmpty ? overview : 'No overview available.',
-          style: const TextStyle(
+          style:  TextStyle(
             color: Colors.white70,
             fontSize: 15,
             height: 1.6,

@@ -17,8 +17,6 @@ class SearchScreen extends ConsumerStatefulWidget {
 class _SearchScreenState extends ConsumerState<SearchScreen> {
   final TextEditingController searchController = TextEditingController();
 
-  String searchQuery = '';
-
   @override
   void dispose() {
     searchController.dispose();
@@ -27,6 +25,8 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final searchQuery = ref.watch(searchQueryProvider);
+
     final searchResult = searchQuery.isEmpty
         ? null
         : ref.watch(searchProvider(searchQuery));
@@ -34,22 +34,18 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
     return Scaffold(
       backgroundColor: AppColors.backgroundColor,
       appBar: AppBar(
-        backgroundColor: const Color(0xFF080808),
+        backgroundColor: Color(0xFF080808),
         title: Text('Search', style: TextStyle(color: Colors.white)),
       ),
-
       body: Padding(
         padding: EdgeInsets.all(16),
-
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             SearchTextField(
               controller: searchController,
               onSubmitted: (value) {
-                setState(() {
-                  searchQuery = value.trim();
-                });
+                ref.read(searchQueryProvider.notifier).state = value.trim();
               },
             ),
 
@@ -75,7 +71,7 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
 
                       data: (movies) {
                         if (movies.isEmpty) {
-                          return const Center(
+                          return Center(
                             child: Text(
                               'No movies found',
                               style: TextStyle(color: Colors.grey),
@@ -85,7 +81,6 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
 
                         return GridView.builder(
                           itemCount: movies.length,
-
                           gridDelegate:
                               SliverGridDelegateWithFixedCrossAxisCount(
                                 crossAxisCount: 2,
@@ -93,9 +88,9 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
                                 mainAxisSpacing: 15,
                                 childAspectRatio: 0.65,
                               ),
-
                           itemBuilder: (context, index) {
                             final movie = movies[index];
+
                             return SearchMovieCard(
                               movie: movie,
                               onTap: () {
