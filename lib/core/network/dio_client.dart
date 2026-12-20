@@ -17,7 +17,6 @@ class DioClient {
         )
         ..interceptors.add(
           InterceptorsWrapper(
-
             onRequest: (options, handler) {
               options.headers["Authorization"] =
                   "Bearer ${ApiConstants.accessToken}";

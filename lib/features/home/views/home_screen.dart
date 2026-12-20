@@ -1,7 +1,7 @@
+
 import 'package:cineflix/features/home/viewmodels/movie_provider.dart';
-import 'package:cineflix/features/home/widgets/featured_movie_banner.dart';
 import 'package:cineflix/features/home/widgets/home_headers.dart';
-import 'package:cineflix/features/home/widgets/movie_section.dart';
+import 'package:cineflix/features/home/widgets/movie_async_section.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -18,8 +18,7 @@ class HomeScreen extends ConsumerWidget {
     final upcoming = ref.watch(upcomingMovieProvider);
 
     return Scaffold(
-      backgroundColor: const Color(0xFF141414),
-
+      backgroundColor: Color(0xFF141414),
       body: SafeArea(
         child: SingleChildScrollView(
           child: Column(
@@ -31,53 +30,29 @@ class HomeScreen extends ConsumerWidget {
               ),
               SizedBox(height: 5),
 
-              trending.when(
-                loading: () => Center(child: CircularProgressIndicator()),
-
-                error: (error, stackTrace) => Center(
-                  child: Text(
-                    error.toString(),
-                    style: TextStyle(color: Colors.white),
-                  ),
-                ),
-
-                data: (movies) {
-                  return movies.isEmpty
-                      ? SizedBox()
-                      : Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            FeaturedMovieBanner(movies: movies),
-                            SizedBox(height: 25),
-                            MovieSection(title: 'Trending Now', movies: movies),
-                          ],
-                        );
-                },
-              ),
-              SizedBox(height: 30),
-              popular.when(
-                loading: () => const Center(child: CircularProgressIndicator()),
-                error: (error, stackTrace) => const SizedBox(),
-
-                data: (movies) =>
-                    MovieSection(title: 'Popular on Cineflix', movies: movies),
+              MovieAsyncSection(
+                movies: trending,
+                title: 'Trending Now',
+                showBanner: true,
               ),
 
               SizedBox(height: 30),
-              topRated.when(
-                loading: () => Center(child: CircularProgressIndicator()),
-                error: (error, stackTrace) => SizedBox(),
 
-                data: (movies) =>
-                    MovieSection(title: 'Top Rated', movies: movies),
+              MovieAsyncSection(
+                movies: popular,
+                title: 'Popular on Cineflix',
               ),
-
               SizedBox(height: 30),
-              upcoming.when(
-                loading: () => Center(child: CircularProgressIndicator()),
-                error: (error, stackTrace) => SizedBox(),
-                data: (movies) =>
-                    MovieSection(title: 'Upcoming Movies', movies: movies),
+
+              MovieAsyncSection(
+                movies: topRated,
+                title: 'Top Rated',
+              ),
+              SizedBox(height: 30),
+
+              MovieAsyncSection(
+                movies: upcoming,
+                title: 'Upcoming Movies',
               ),
             ],
           ),

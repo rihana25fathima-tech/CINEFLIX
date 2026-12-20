@@ -45,7 +45,6 @@ class DownoldService {
     final data = jsonDecode(element);
     return data['id'] == id;
   });
-
   await prefs.setStringList('downold_movies', saveMovies);
 }
 }

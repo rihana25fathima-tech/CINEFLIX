@@ -9,11 +9,7 @@ Future<void> main() async {
 
   await dotenv.load(fileName: ".env");
 
-  runApp(
-    const ProviderScope(
-      child: MyApp(),
-    ),
-  );
+  runApp(ProviderScope(child: MyApp()));
 }
 
 class MyApp extends StatelessWidget {
@@ -25,7 +21,7 @@ class MyApp extends StatelessWidget {
       debugShowCheckedModeBanner: false,
       title: 'CineFlix',
       theme: AppTheme.darkTheme,
-      home:  SplashScreen(),
+      home: SplashScreen(),
     );
   }
 }
