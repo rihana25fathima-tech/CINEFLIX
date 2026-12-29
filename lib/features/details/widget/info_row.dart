@@ -4,11 +4,7 @@ class MovieInfoRow extends StatelessWidget {
   final String title;
   final String value;
 
-  const MovieInfoRow({
-    super.key,
-    required this.title,
-    required this.value,
-  });
+  const MovieInfoRow({super.key, required this.title, required this.value});
 
   @override
   Widget build(BuildContext context) {
@@ -18,15 +14,12 @@ class MovieInfoRow extends StatelessWidget {
         children: [
           SizedBox(
             width: 110,
-            child: Text(
-              title,
-              style: const TextStyle(color: Colors.white54),
-            ),
+            child: Text(title, style:  TextStyle(color: Colors.white54)),
           ),
           Expanded(
             child: Text(
               value.isEmpty ? 'Not available' : value,
-              style: const TextStyle(color: Colors.white),
+              style:  TextStyle(color: Colors.white),
             ),
           ),
         ],

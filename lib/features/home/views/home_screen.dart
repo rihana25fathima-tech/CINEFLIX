@@ -1,4 +1,3 @@
-
 import 'package:cineflix/features/home/viewmodels/movie_provider.dart';
 import 'package:cineflix/features/home/widgets/home_headers.dart';
 import 'package:cineflix/features/home/widgets/movie_async_section.dart';
@@ -38,22 +37,13 @@ class HomeScreen extends ConsumerWidget {
 
               SizedBox(height: 30),
 
-              MovieAsyncSection(
-                movies: popular,
-                title: 'Popular on Cineflix',
-              ),
+              MovieAsyncSection(movies: popular, title: 'Popular on Cineflix'),
               SizedBox(height: 30),
 
-              MovieAsyncSection(
-                movies: topRated,
-                title: 'Top Rated',
-              ),
+              MovieAsyncSection(movies: topRated, title: 'Top Rated'),
               SizedBox(height: 30),
 
-              MovieAsyncSection(
-                movies: upcoming,
-                title: 'Upcoming Movies',
-              ),
+              MovieAsyncSection(movies: upcoming, title: 'Upcoming Movies'),
             ],
           ),
         ),

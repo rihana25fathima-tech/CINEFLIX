@@ -7,10 +7,7 @@ import 'package:flutter/material.dart';
 class DetailsBackdrop extends StatelessWidget {
   final MovieModel movie;
 
-  const DetailsBackdrop({
-    super.key,
-    required this.movie,
-  });
+  const DetailsBackdrop({super.key, required this.movie});
 
   @override
   Widget build(BuildContext context) {
@@ -19,10 +16,10 @@ class DetailsBackdrop extends StatelessWidget {
     return SliverAppBar(
       expandedHeight: 350,
       pinned: true,
-      backgroundColor:  Color(0xFF080808),
+      backgroundColor: Color(0xFF080808),
       leading: IconButton(
         onPressed: () => Navigator.pop(context),
-        icon:  Icon(Icons.arrow_back, color: Colors.white),
+        icon: Icon(Icons.arrow_back, color: Colors.white),
       ),
       flexibleSpace: FlexibleSpaceBar(
         background: Stack(
@@ -30,8 +27,7 @@ class DetailsBackdrop extends StatelessWidget {
           children: [
             if (imagePath != null)
               CachedNetworkImage(
-                imageUrl:
-        '${ImageConstants.backdropUrl}$imagePath',
+                imageUrl: '${ImageConstants.backdropUrl}$imagePath',
                 fit: BoxFit.cover,
                 errorWidget: (context, url, error) =>
                     Container(color: AppColors.cardColor),
@@ -39,15 +35,12 @@ class DetailsBackdrop extends StatelessWidget {
             else
               Container(color: AppColors.cardColor),
 
-             DecoratedBox(
+            DecoratedBox(
               decoration: BoxDecoration(
                 gradient: LinearGradient(
                   begin: Alignment.topCenter,
                   end: Alignment.bottomCenter,
-                  colors: [
-                    Colors.transparent,
-                    Color(0xFF080808),
-                  ],
+                  colors: [Colors.transparent, Color(0xFF080808)],
                 ),
               ),
             ),

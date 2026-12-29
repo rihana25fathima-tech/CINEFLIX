@@ -40,5 +40,5 @@ class DownoldViewModel extends AsyncNotifier<List<MovieModel>> {
 
 final downoldProvider =
     AsyncNotifierProvider<DownoldViewModel, List<MovieModel>>(
-  DownoldViewModel.new,
-);
+      DownoldViewModel.new,
+    );

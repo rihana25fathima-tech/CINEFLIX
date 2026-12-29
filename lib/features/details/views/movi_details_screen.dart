@@ -1,11 +1,11 @@
 import 'package:cineflix/data/model/movie_model.dart';
-import 'package:cineflix/features/details/viewmodels/movie_details_provider.dart';
 import 'package:cineflix/features/details/widget/details_backdrop.dart';
 import 'package:cineflix/features/details/widget/movi_overview.dart';
 import 'package:cineflix/features/details/widget/movie_information.dart';
 import 'package:cineflix/features/details/widget/movie_title_section.dart';
 import 'package:cineflix/features/details/widget/mvie_sction_buttun.dart';
 import 'package:cineflix/features/downold/viewmodels/downold_provider.dart';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 

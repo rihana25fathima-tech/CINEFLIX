@@ -1,6 +1,7 @@
 import 'package:cineflix/data/model/movie_model.dart';
 import 'package:cineflix/features/home/widgets/featured_movie_banner.dart';
 import 'package:cineflix/features/home/widgets/movie_section.dart';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 

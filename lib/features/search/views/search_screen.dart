@@ -26,7 +26,6 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
   @override
   Widget build(BuildContext context) {
     final searchQuery = ref.watch(searchQueryProvider);
-
     final searchResult = searchQuery.isEmpty
         ? null
         : ref.watch(searchProvider(searchQuery));

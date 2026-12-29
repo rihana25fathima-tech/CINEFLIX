@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:dio/dio.dart';
 
 import '../constants/api_constants.dart';
@@ -20,19 +22,20 @@ class DioClient {
             onRequest: (options, handler) {
               options.headers["Authorization"] =
                   "Bearer ${ApiConstants.accessToken}";
-              print('REQUEST URL : ${options.uri}');
-              print('REQUEST METHOD : ${options.method}');
+
+              log('REQUEST URL : ${options.uri}');
+              log('REQUEST METHOD : ${options.method}');
               handler.next(options);
             },
 
             onResponse: (response, handler) {
-              print('STATUS CODE : ${response.statusCode}');
-              print('RESPONSE : ${response.data}');
+              log('STATUS CODE : ${response.statusCode}');
+              log('RESPONSE : ${response.data}');
               handler.next(response);
             },
 
             onError: (error, handler) {
-              print('ERROR : ${error.message}');
+              log('ERROR : ${error.message}');
               handler.next(error);
             },
           ),

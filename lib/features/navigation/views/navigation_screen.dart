@@ -1,8 +1,11 @@
 import 'package:cineflix/features/downold/views/downold_screen.dart';
 import 'package:cineflix/features/downold/viewmodels/downold_provider.dart';
 import 'package:cineflix/features/home/views/home_screen.dart';
+
 import 'package:cineflix/features/navigation/viewmodel/navigation_provider.dart';
+
 import 'package:cineflix/features/navigation/widgets/bottumnvigationbar.dart';
+
 import 'package:cineflix/features/search/views/search_screen.dart';
 
 import 'package:flutter/material.dart';
@@ -21,16 +24,13 @@ class BottomNavigationScreen extends ConsumerWidget {
           ref.read(bottomNavigationProvider.notifier).changeIndex(1);
         },
       ),
-       SearchScreen(),
-     DownloadScreen(),
+      SearchScreen(),
+      DownloadScreen(),
     ];
 
     return Scaffold(
       backgroundColor: const Color(0xFF080808),
-      body: IndexedStack(
-        index: selectedIndex,
-        children: screens,
-      ),
+      body: IndexedStack(index: selectedIndex, children: screens),
 
       bottomNavigationBar: CustomBottomNavigationBar(
         selectedIndex: selectedIndex,
